@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "ANTLR: generate Java", "type": "shell", "command": "bash", "args": ["scripts/gen_java.sh"] },
+    { "label": "ANTLR: generate C",    "type": "shell", "command": "bash", "args": ["scripts/gen_c.sh"] },
+    { "label": "ANTLR: generate C++",  "type": "shell", "command": "bash", "args": ["scripts/gen_cpp.sh"] },
+    { "label": "ANTLR: generate ALL",  "type": "shell", "command": "bash", "args": ["scripts/gen_all.sh"] },
+    {
+      "label": "Run Java driver on active file",
+      "type": "shell",
+      "command": "python3",
+      "args": ["antlr/drivers/java_driver.py", "${file}", "--json", "ui_out/java_ast.json", "--tree", "ui_out/java_tree.txt"]
+    },
+    {
+      "label": "Run C driver on active file",
+      "type": "shell",
+      "command": "python3",
+      "args": ["antlr/drivers/c_driver.py", "${file}", "--json", "ui_out/c_ast.json", "--tree", "ui_out/c_tree.txt"]
+    },
+    {
+      "label": "Run C++ driver on active file",
+      "type": "shell",
+      "command": "python3",
+      "args": ["antlr/drivers/cpp_driver.py", "${file}", "--json", "ui_out/cpp_ast.json", "--tree", "ui_out/cpp_tree.txt"]
+    }
+  ]
+}

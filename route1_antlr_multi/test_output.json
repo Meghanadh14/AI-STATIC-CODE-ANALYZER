@@ -1,0 +1,17 @@
+{
+  "type": "Module",
+  "body": [
+    {
+      "type": "FunctionDef",
+      "name": "add",
+      "params": [],
+      "body": []
+    },
+    {
+      "type": "FunctionDef",
+      "name": "main",
+      "params": [],
+      "body": []
+    }
+  ]
+}

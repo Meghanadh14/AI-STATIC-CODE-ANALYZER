@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "helloworld",
+      "request": "launch",
+      "mainClass": "tests.helloworld",
+      "projectName": "code helper_1b295782"
+    },
+    {
+      "type": "java",
+      "name": "helloworld",
+      "request": "launch",
+      "mainClass": "route1_antlr_multi.antlr.helloworld",
+      "projectName": "code helper_1b295782"
+    },
+    {
+      "type": "java",
+      "name": "HelloWorld",
+      "request": "launch",
+      "mainClass": "route1_antlr_multi.antlr.grammars.java.tests.HelloWorld",
+      "projectName": "code helper_1b295782"
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/meghanadhkottana/Documents/code helper",
+      "program": "/Users/meghanadhkottana/Documents/code helper/build/Debug/outDebug"
+    }
+  ]
+}

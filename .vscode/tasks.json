@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Python Lark: parse current file",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/python_lark" },
+      "command": "${workspaceFolder}/python_lark/.venv/bin/python",
+      "args": [
+        "parser.py", "${file}",
+        "--json", "${workspaceFolder}/ui_out/py_ast.json",
+        "--tree", "${workspaceFolder}/ui_out/py_tree.txt",
+        "--dot",  "${workspaceFolder}/ui_out/py_tree.dot"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

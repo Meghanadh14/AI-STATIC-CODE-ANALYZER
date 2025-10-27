@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* IDE Color System - Light Theme */
+    --background: 0 0% 100%;
+    --foreground: 220 8% 20%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 220 8% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 8% 20%;
+
+    --primary: 217 92% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 8% 20%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 220 4% 58%;
+
+    --accent: 210 40% 92%;
+    --accent-foreground: 220 8% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 95%;
+    --ring: 217 92% 60%;
+
+    --radius: 0.375rem;
+
+    /* IDE Specific Colors */
+    --editor-background: 0 0% 100%;
+    --editor-foreground: 220 8% 20%;
+    --editor-line-number: 220 4% 58%;
+    --editor-selection: 217 92% 95%;
+    --editor-cursor: 217 92% 60%;
+    
+    --sidebar-background: 220 6% 97%;
+    --sidebar-foreground: 220 8% 20%;
+    --sidebar-primary: 217 92% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 6% 92%;
+    --sidebar-accent-foreground: 220 8% 20%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 92% 60%;
+
+    --terminal-background: 220 6% 18%;
+    --terminal-foreground: 220 4% 85%;
+    --terminal-border: 220 13% 25%;
+
+    --tab-background: 220 6% 95%;
+    --tab-foreground: 220 8% 20%;
+    --tab-active-background: 0 0% 100%;
+    --tab-active-foreground: 220 8% 20%;
+    --tab-border: 220 13% 91%;
+
+    /* Syntax Highlighting */
+    --syntax-keyword: 262 84% 58%;
+    --syntax-string: 134 61% 41%;
+    --syntax-number: 30 100% 50%;
+    --syntax-comment: 220 4% 58%;
+    --syntax-function: 217 92% 45%;
+    --syntax-variable: 0 0% 20%;
+  }
+
+  .dark {
+    /* IDE Color System - Dark Theme (VS Code inspired) */
+    --background: 220 6% 13%;
+    --foreground: 220 4% 85%;
+
+    --card: 220 6% 15%;
+    --card-foreground: 220 4% 85%;
+
+    --popover: 220 6% 15%;
+    --popover-foreground: 220 4% 85%;
+
+    --primary: 217 92% 60%;
+    --primary-foreground: 220 6% 13%;
+
+    --secondary: 220 6% 18%;
+    --secondary-foreground: 220 4% 85%;
+
+    --muted: 220 6% 18%;
+    --muted-foreground: 220 4% 58%;
+
+    --accent: 220 6% 20%;
+    --accent-foreground: 220 4% 85%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 6% 20%;
+    --input: 220 6% 18%;
+    --ring: 217 92% 60%;
+
+    /* IDE Specific Colors - Dark */
+    --editor-background: 220 6% 13%;
+    --editor-foreground: 220 4% 85%;
+    --editor-line-number: 220 4% 45%;
+    --editor-selection: 217 92% 25%;
+    --editor-cursor: 217 92% 70%;
+    
+    --sidebar-background: 220 6% 11%;
+    --sidebar-foreground: 220 4% 85%;
+    --sidebar-primary: 217 92% 60%;
+    --sidebar-primary-foreground: 220 6% 13%;
+    --sidebar-accent: 220 6% 16%;
+    --sidebar-accent-foreground: 220 4% 85%;
+    --sidebar-border: 220 6% 20%;
+    --sidebar-ring: 217 92% 60%;
+
+    --terminal-background: 220 6% 8%;
+    --terminal-foreground: 220 4% 85%;
+    --terminal-border: 220 6% 20%;
+
+    --tab-background: 220 6% 16%;
+    --tab-foreground: 220 4% 70%;
+    --tab-active-background: 220 6% 13%;
+    --tab-active-foreground: 220 4% 85%;
+    --tab-border: 220 6% 20%;
+
+    /* Syntax Highlighting - Dark */
+    --syntax-keyword: 262 84% 70%;
+    --syntax-string: 134 61% 60%;
+    --syntax-number: 30 100% 65%;
+    --syntax-comment: 220 4% 45%;
+    --syntax-function: 217 92% 70%;
+    --syntax-variable: 220 4% 85%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  /* Prevent the page itself from scrolling; panels manage their own scroll */
+  body, #root {
+    overflow: hidden;
+  }
+
+  /* Force dark theme for professional IDE */
+  .dark {
+    color-scheme: dark;
+  }
+
+  /* Professional IDE specific styling */
+  .dark .bg-editor-background {
+    background-color: hsl(var(--editor-background));
+  }
+
+  .dark .text-editor-foreground {
+    color: hsl(var(--editor-foreground));
+  }
+
+  .dark .text-editor-line-number {
+    color: hsl(var(--editor-line-number));
+  }
+
+  .dark .bg-sidebar-background {
+    background-color: hsl(var(--sidebar-background));
+  }
+
+  .dark .text-sidebar-foreground {
+    color: hsl(var(--sidebar-foreground));
+  }
+
+  .dark .border-sidebar-border {
+    border-color: hsl(var(--sidebar-border));
+  }
+
+  .dark .bg-terminal-background {
+    background-color: hsl(var(--terminal-background));
+  }
+
+  .dark .text-terminal-foreground {
+    color: hsl(var(--terminal-foreground));
+  }
+
+  .dark .bg-tab-background {
+    background-color: hsl(var(--tab-background));
+  }
+
+  .dark .bg-tab-active-background {
+    background-color: hsl(var(--tab-active-background));
+  }
+
+  .dark .text-tab-foreground {
+    color: hsl(var(--tab-foreground));
+  }
+
+  .dark .text-tab-active-foreground {
+    color: hsl(var(--tab-active-foreground));
+  }
+
+  .dark .border-tab-border {
+    border-color: hsl(var(--tab-border));
+  }
+
+  /* Custom scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(220 6% 20%) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(220 6% 25%);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(220 6% 30%);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Terminal border color fix */
+  .dark .border-terminal-border {
+    border-color: hsl(var(--terminal-border));
+  }
+
+  /* Ensure input fields are visible in dark mode */
+  .dark input {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--input));
+  }
+
+  .dark input:focus {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--ring));
+  }
+
+  /* File tree rename input specific styling */
+  .dark .file-rename-input {
+    background-color: hsl(var(--sidebar-background));
+    color: hsl(var(--sidebar-foreground));
+    border-color: hsl(var(--sidebar-primary));
+  }
+}

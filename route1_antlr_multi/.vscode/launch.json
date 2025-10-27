@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Java driver",
+      "type": "python",
+      "request": "launch",
+      "program": "antlr/drivers/java_driver.py",
+      "args": ["samples/java/Hello.java", "--json", "ui_out/java_ast.json", "--tree", "ui_out/java_tree.txt"]
+    },
+    {
+      "name": "Debug C driver",
+      "type": "python",
+      "request": "launch",
+      "program": "antlr/drivers/c_driver.py",
+      "args": ["samples/c/hello.c", "--json", "ui_out/c_ast.json", "--tree", "ui_out/c_tree.txt"]
+    },
+    {
+      "name": "Debug C++ driver",
+      "type": "python",
+      "request": "launch",
+      "program": "antlr/drivers/cpp_driver.py",
+      "args": ["samples/cpp/hello.cpp", "--json", "ui_out/cpp_ast.json", "--tree", "ui_out/cpp_tree.txt"]
+    }
+  ]
+}
